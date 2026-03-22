@@ -10,7 +10,7 @@ if getgenv().ESP_MED then
 
 	if itemsFolder then
 		for _, v in pairs(itemsFolder:GetDescendants()) do
-			if v.Name == "ESP_BOX" then
+			if v.Name == "ESP_MED" then
 				v:Destroy()
 			end
 		end
@@ -37,7 +37,7 @@ local validNames = {
 -- REMOVE
 --------------------------------------------------
 local function removeBox(part)
-	local box = part:FindFirstChild("ESP_BOX")
+	local box = part:FindFirstChild("ESP_MED")
 	if box then
 		box:Destroy()
 	end
@@ -52,7 +52,7 @@ local function createBox(part)
 	if not part or part:FindFirstChild("ESP_BOX") then return end
 
 	local box = Instance.new("BoxHandleAdornment")
-	box.Name = "ESP_BOX"
+	box.Name = "ESP_MED"
 	box.Adornee = part
 	box.AlwaysOnTop = true
 	box.ZIndex = 10
